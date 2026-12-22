@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VachanLeaf · Library</title>
+<link rel="icon" href="./logo.svg"><link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="theme-color" content="#fbfaf7">
+  <script type="module" crossorigin src="./assets/index-DgZP6HC9.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DuVBRg5L.css">
+</head><body>
+<div id="home">
+<header><div class="wrap bar">
+<a href="#" class="brand"><img src="./logo.svg" alt="">VachanLeaf</a>
+<nav><button id="daily"><i data-lucide="house"></i>Home</button><button id="library"><i data-lucide="library"></i>Library</button><button id="garden"><i data-lucide="sprout"></i>Garden</button><button id="tracker"><i data-lucide="chart-column"></i>Progress</button><button id="profile"><i data-lucide="user-round"></i>Profile</button></nav>
+<label class="search"><i data-lucide="search"></i><input type="search" id="query" placeholder="Search library" aria-label="Search library"></label>
+<button class="primary" id="add"><i data-lucide="plus"></i>Add book</button>
+</div></header>
+<main class="wrap">
+<section id="habits" hidden></section>
+<div id="shelf">
+<section id="ritual"></section>
+<section id="hero"></section>
+<div id="shortcuts"><button id="categories"><i data-lucide="folders"></i>Categories</button><button id="marks"><i data-lucide="bookmark"></i>Bookmarks</button><button id="bingo"><i data-lucide="grid-3x3"></i>Bingo</button><button id="buddies"><i data-lucide="users"></i>Buddies</button></div>
+<div class="row heading"><h1 id="heading"></h1><span id="count"></span>
+<div class="tools row">
+<label class="row sort"><i data-lucide="arrow-down-wide-narrow"></i><select id="sort" aria-label="Sort books"><option>Recent</option><option>Title</option><option>Author</option><option>Progress</option></select></label>
+<div class="views row"><button id="grid" title="Grid view"><i data-lucide="layout-grid"></i></button><button id="list" title="List view"><i data-lucide="list"></i></button></div>
+</div></div>
+<button id="scope" hidden></button><div id="filters"></div>
+<section id="books"></section>
+</div>
+</main></div>
+<section id="reader" hidden>
+<header class="row"><button id="back" title="Back to library"><i data-lucide="arrow-left"></i></button><strong id="title"></strong>
+<button id="focusMode" title="Focus mode"><i data-lucide="focus"></i><span id="focusLabel">Focus</span></button>
+<button id="readingPointer" title="Reading pointer" aria-label="Reading pointer" aria-pressed="false"><i data-lucide="pencil"></i></button>
+<button id="mark" title="Bookmark page"><i data-lucide="bookmark"></i></button>
+<div id="scaleTools" class="row" role="group" aria-label="Page sizing">
+<button id="smaller" title="Zoom out" aria-label="Zoom out">−</button>
+<button id="scaleValue" title="Reset zoom"></button>
+<button id="larger" title="Zoom in" aria-label="Zoom in">+</button>
+<button id="fitWidth">Fit width</button>
+<button id="fitWindow">Fit window</button>
+</div>
+<button id="fullscreen" title="Toggle fullscreen"><i data-lucide="maximize"></i></button></header>
+<div id="paper" tabindex="0"></div>
+<div id="pointerLayer" aria-hidden="true"></div>
+<button id="pointerTools" title="Show reader controls" aria-label="Show reader controls"><i data-lucide="ellipsis"></i></button>
+<div id="focusProgress" hidden></div><div id="readingBand" hidden></div>
+<footer class="row"><button id="prev" title="Previous page"><i data-lucide="chevron-left"></i></button><input id="seek" type="range" min="1" aria-label="Go to page"><button id="position"></button><button id="next" title="Next page"><i data-lucide="chevron-right"></i></button></footer><div id="actions" class="row"><button id="toc" title="Contents and bookmarks"><i data-lucide="list"></i></button>
+<button id="find" title="Search book"><i data-lucide="search"></i></button>
+<button id="settings" title="Reading settings">Aa</button>
+<button id="music" title="Music" aria-label="Music" aria-pressed="false"><i data-lucide="music-2"></i></button>
+<button id="note" title="Page note"><i data-lucide="notebook-pen"></i></button>
+<button id="highlight" title="Highlight selection"><i data-lucide="highlighter"></i></button><button id="listen" title="Read aloud"><i data-lucide="volume-2"></i></button></div>
+</section>
+<dialog><div class="row"><h2></h2><button id="close" title="Close"><i data-lucide="x"></i></button></div><div id="panel"></div></dialog>
+<div id="toast" role="status" hidden></div></body></html>
