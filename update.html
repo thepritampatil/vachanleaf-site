@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Update VachanLeaf</title>
+<style>
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#fbfaf7;color:#302d29;font:16px/1.6 system-ui}
+main{padding:28px;max-width:390px}h1{font:32px Georgia,serif}
+a{color:#923e23}button{font:inherit;padding:10px 18px;background:#a74325;color:white;border:none;border-radius:10px;margin-right:16px}
+</style></head>
+<body><main>
+<img src="./logo.svg" width="48" alt="">
+<h1>Updating VachanLeaf</h1>
+<p id="status" role="status">Checking for the latest reader…</p>
+<p>Your books, bookmarks and notes stay on this device.</p>
+<button hidden onclick="location.reload()">Retry</button><a href="./">Open reader</a>
+</main>
+<script type="module">
+const status=document.querySelector('#status')
+async function update(){
+  if(!('serviceWorker' in navigator))throw Error()
+  const sw=navigator.serviceWorker
+  const reg=await sw.register('./sw.js',{updateViaCache:'none'})
+  if(!reg.installing)await reg.update()
+  status.textContent='Preparing offline files. Keep this page open until your library appears.'
+  const started=Date.now()
+  while(Date.now()-started<90000){
+    const worker=sw.controller
+    if(worker&&!reg.installing&&!reg.waiting&&worker.state==='activated'){
+      const channel=new MessageChannel()
+      const installed=await new Promise(resolve=>{
+        channel.port1.onmessage=e=>resolve(e.data)
+        worker.postMessage('reader-version',[channel.port2])
+        setTimeout(()=>resolve(null),750)
+      })
+      channel.port1.close()
+      if(installed&&!reg.installing&&!reg.waiting&&worker===sw.controller){
+        location.replace('./')
+        return
+      }
+    }
+    await new Promise(resolve=>setTimeout(resolve,300))
+  }
+  throw Error()
+}
+update().catch(()=>{
+  document.querySelector('h1').textContent='Update paused'
+  status.textContent='Check your connection and retry, or open your current reader.'
+  document.querySelector('button').hidden=false
+})
+</script></body></html>
