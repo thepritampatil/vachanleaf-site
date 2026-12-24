@@ -4,14 +4,14 @@
 <title>VachanLeaf · Library</title>
 <link rel="icon" href="./logo.svg"><link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<meta name="theme-color" content="#fbfaf7">
-  <script type="module" crossorigin src="./assets/index-Dxaiv_y9.js"></script>
+<meta name="theme-color" content="#fcfaf4">
+  <script type="module" crossorigin src="./assets/index-Bu4gfNHO.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BvR2Zuo0.css">
 </head><body>
 <div id="home" hidden>
 <header><div class="wrap bar">
 <a href="#" class="brand"><img src="./logo.svg" alt="">VachanLeaf</a>
-<nav><button id="daily"><i data-lucide="house"></i>Home</button><button id="library"><i data-lucide="library"></i>Library</button><button id="garden"><i data-lucide="sprout"></i>Garden</button><button id="tracker"><i data-lucide="chart-column"></i>Progress</button><button id="profile"><i data-lucide="user-round"></i>Profile</button></nav>
+<nav aria-label="Main navigation"><button id="daily"><i data-lucide="house"></i>Home</button><button id="library"><i data-lucide="library"></i>Library</button><button id="garden"><i data-lucide="sprout"></i>Garden</button><button id="tracker"><i data-lucide="chart-column"></i>Progress</button><button id="profile"><i data-lucide="user-round"></i>Profile</button></nav>
 <label class="search"><i data-lucide="search"></i><input type="search" id="query" placeholder="Search library" aria-label="Search library"></label>
 <button class="primary" id="add"><i data-lucide="plus"></i>Add book</button>
 </div></header>
@@ -48,7 +48,7 @@
 <div id="pointerLayer" aria-hidden="true"></div>
 <button id="pointerTools" title="Show reader controls" aria-label="Show reader controls"><i data-lucide="ellipsis"></i></button>
 <div id="focusProgress" hidden></div><div id="readingBand" hidden></div>
-<footer class="row"><button id="prev" title="Previous page"><i data-lucide="chevron-left"></i></button><input id="seek" type="range" min="1" aria-label="Go to page"><button id="position"></button><button id="next" title="Next page"><i data-lucide="chevron-right"></i></button></footer><div id="actions" class="row"><button id="narrate" title="Narrate Mode" aria-label="Narrate Mode"><i data-lucide="headphones"></i></button><button id="toc" title="Contents and bookmarks"><i data-lucide="list"></i></button>
+<footer class="row"><button id="prev" title="Previous page"><i data-lucide="chevron-left"></i></button><input id="seek" type="range" min="1" aria-label="Go to page"><button id="position"></button><button id="next" title="Next page"><i data-lucide="chevron-right"></i></button></footer><div id="actions" class="row" role="group" aria-label="Reading tools"><button id="narrate" title="Narrate Mode" aria-label="Narrate Mode"><i data-lucide="headphones"></i></button><button id="toc" title="Contents and bookmarks"><i data-lucide="list"></i></button>
 <button id="find" title="Search book"><i data-lucide="search"></i></button>
 <button id="settings" title="Reading settings">Aa</button>
 <button id="music" title="Music" aria-label="Music" aria-pressed="false"><i data-lucide="music-2"></i></button>
